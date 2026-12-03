@@ -17,6 +17,11 @@
                     <Spinner fx:id="spn_speed" editable="true" />
                     <Label fx:id="lbl_speed" maxHeight="1.7976931348623157E308" text="(100.0%)" />
                 </HBox>
+                <Separator />
+                <Label text="LCD type:" />
+                <ComboBox fx:id="cbx_lcdType" prefWidth="150.0" />
+                <Label text="LCD Font:" />
+                <ComboBox fx:id="cbx_lcdFont" prefWidth="150.0" />
             </VBox>
         </Tab>
         <Tab text="Serial Config">

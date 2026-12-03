@@ -1,7 +1,7 @@
 package org.kittykat.cat65.core;
 
 import javafx.beans.property.*;
-import org.kittykat.cat65.settings.NewLineVariant;
+import org.kittykat.cat65.settings.*;
 import org.kittykat.cat65.window.SerialTerminalController;
 
 public abstract class ConfigManager {
@@ -18,6 +18,9 @@ public abstract class ConfigManager {
     public static final int DEFAULT_CLOCK_PERIOD = 1_000;    //  1 MHz
     public static final IntegerProperty clockPeriodProperty = new SimpleIntegerProperty(DEFAULT_CLOCK_PERIOD);
     public static volatile int clockPeriod = clockPeriodProperty.get();
+
+    public static final ObjectProperty<LcdType> lcdTypeProperty = new SimpleObjectProperty<>(LcdType.Blue_LCD);
+    public static final ObjectProperty<LcdFont> lcdFontProperty = new SimpleObjectProperty<>(LcdFont.HD44780_A00);
 
     public static final ObjectProperty<NewLineVariant> terminalNewLineVariant = new SimpleObjectProperty<>(NewLineVariant.CR);
 

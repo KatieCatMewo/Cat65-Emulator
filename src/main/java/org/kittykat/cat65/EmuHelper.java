@@ -9,6 +9,7 @@ import javafx.scene.chart.NumberAxis;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.SpinnerValueFactory;
+import javafx.scene.image.Image;
 import javafx.util.StringConverter;
 
 import java.io.FileNotFoundException;
@@ -25,6 +26,12 @@ public abstract class EmuHelper {
 
     public static URL loadResource(String path) {
         return EmuHelper.class.getResource("%s%s".formatted(Cat65.RESOURCE_PATH, path));
+    }
+    public static Image loadImage(String path) {
+        return new Image(loadResource("%s.png".formatted(path)).toExternalForm());
+    }
+    public static Image loadImage(String path, double width, double height) {
+        return new Image(loadResource("%s.png".formatted(path)).toExternalForm(), width, height, true, false);
     }
     public static byte[] readResourceFile(String path) throws IOException {
         try (InputStream in = EmuHelper.class.getResourceAsStream(Cat65.RESOURCE_PATH + path)) {

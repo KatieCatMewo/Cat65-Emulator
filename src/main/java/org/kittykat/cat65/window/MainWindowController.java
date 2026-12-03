@@ -19,7 +19,8 @@ import static org.kittykat.cat65.core.ConfigManager.*;
 public class MainWindowController extends WindowManager {
     private static final String WINDOW_NAME = "Cat65 Emulator";
 
-    public SerialTerminalController terminal = null;
+    public  SerialTerminalController terminal = null;
+    private LCDWindowController lcd = null;
 
     private ChangeListener<Number> clockPeriodListener;
     private ChangeListener<Number> updateSpeedListener;
@@ -119,6 +120,9 @@ public class MainWindowController extends WindowManager {
         if (window == terminal) {
             terminal = null;
         }
+        if (window == lcd) {
+            lcd = null;
+        }
     }
 
     @FXML
@@ -181,7 +185,14 @@ public class MainWindowController extends WindowManager {
     }
     @FXML
     private void openLCD() {
-        // ToDo: open LCD Window
+        if (lcd == null) {
+            lcd = new LCDWindowController(MainManager.getLcd());
+            openWindow(lcd);
+        } else {
+            Stage s = lcd.getWindow().getStage();
+            s.setIconified(false);
+            s.requestFocus();
+        }
     }
 
     @FXML

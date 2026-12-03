@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox id="root" prefHeight="300.0" prefWidth="550.0" spacing="5" stylesheets="@../../css/style.css"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1">
+    <MenuBar VBox.vgrow="NEVER">
+        <Menu mnemonicParsing="false" text="Settings">
+            <MenuItem mnemonicParsing="false" onAction="#openConfig" text="Preferences" />
+        </Menu>
+        <Menu mnemonicParsing="false" text="Debug" />
+    </MenuBar>
+    <VBox fx:id="lcdContainer" alignment="CENTER" spacing="5" styleClass="box" VBox.vgrow="ALWAYS">
+        <ImageView fx:id="lcd_pcb" managed="false" preserveRatio="true" smooth="false" />
+        <ImageView fx:id="lcd_screen" managed="false" preserveRatio="true" smooth="false" />
+        <ImageView fx:id="lcd_backlight" managed="false" preserveRatio="true" smooth="false" />
+        <Pane fx:id="charContainer" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS" managed="false" />
+    </VBox>
+</VBox>

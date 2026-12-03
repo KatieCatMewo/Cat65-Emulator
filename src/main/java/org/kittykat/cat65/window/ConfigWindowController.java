@@ -5,8 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import org.kittykat.cat65.EmuHelper;
 import org.kittykat.cat65.core.expansion.ExpansionManager;
-import org.kittykat.cat65.settings.ExpansionPort;
-import org.kittykat.cat65.settings.NewLineVariant;
+import org.kittykat.cat65.settings.*;
 
 import static org.kittykat.cat65.core.ConfigManager.*;
 
@@ -21,6 +20,8 @@ public class ConfigWindowController extends WindowController {
     @FXML private Label lbl_frequency;
     @FXML private Spinner<Double> spn_speed;
     @FXML private Label lbl_speed;
+    @FXML private ComboBox<LcdType> cbx_lcdType;
+    @FXML private ComboBox<LcdFont> cbx_lcdFont;
 
     @FXML private ComboBox<NewLineVariant> cbx_newLineMode;
 
@@ -63,6 +64,9 @@ public class ConfigWindowController extends WindowController {
         updateSpeedListener = EmuHelper.bindDoubleSpinner(spn_speed, updateSpeedProperty);
         spn_speed.valueProperty().addListener((obs, oldVal, newVal) -> updateSpeedLabel(newVal));
         updateSpeedLabel(updateSpeedProperty.get());
+
+        EmuHelper.setupComboBox(cbx_lcdType, lcdTypeProperty, LcdType.class, LcdType.stringConverter);
+        EmuHelper.setupComboBox(cbx_lcdFont, lcdFontProperty, LcdFont.class, LcdFont.stringConverter);
     }
     private void initSerialTab() {
         EmuHelper.setupComboBox(cbx_newLineMode, terminalNewLineVariant, NewLineVariant.class, NewLineVariant.stringConverter);
@@ -90,6 +94,7 @@ public class ConfigWindowController extends WindowController {
 
     @Override
     public void onClose() {
+        super.onClose();
         clockPeriodProperty.removeListener(clockPeriodListener);
         updateSpeedProperty.removeListener(updateSpeedListener);
         masterVolumeProperty.removeListener(masterVolumeListener);

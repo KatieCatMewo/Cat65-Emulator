@@ -64,7 +64,7 @@ public abstract class MainManager {
     public static volatile boolean running = true;
     public static volatile boolean paused  = true;
     public static volatile boolean step    = false;
-    public static volatile boolean reset   = true;
+    public static volatile boolean reset   = false;
 
     public static CPU getCpu() {
         return cpu;
@@ -106,6 +106,7 @@ public abstract class MainManager {
                             step = false;
                         } else {
                             via.update();
+                            lcd.update();
                             acia.update();
                             ExpansionManager.update();
                             if (clockTimeAccumulator >= clockPeriod) {
@@ -132,10 +133,16 @@ public abstract class MainManager {
         }, "Cat65 Update");
         updateThread.setDaemon(true);
         updateThread.start();
+        powerCycle();
     }
 
     public static void startUi(Stage stage) {
         mainWindowController = new MainWindowController(stage);
+    }
+
+    public static void powerCycle() {
+        lcd.powerCycle();
+        reset = true;
     }
 
     public static int getPA(int pinState) {
@@ -228,7 +235,7 @@ public abstract class MainManager {
             System.err.println("[!] Could not open file...");
             e.printStackTrace();
         } finally {
-            reset = true;
+            powerCycle();
             paused = p;
         }
     }
