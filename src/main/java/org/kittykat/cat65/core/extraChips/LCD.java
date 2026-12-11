@@ -74,7 +74,7 @@ public class LCD {
         return blinkOn && (blinkTimer >= BLINK_INTERVAL);
     }
     public boolean isCursorOn() {
-        return cursorOn;
+        return isDisplayOn() & cursorOn;
     }
     public int getShiftOffset() {
         return scroll;
